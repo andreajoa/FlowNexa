@@ -157,7 +157,7 @@ export async function legacyBillingAccess(env,workspace){
 // Instagram username in the workspace, which only the account holder can establish via OAuth.
 const listEnv=value=>(value||'').split(',').map(v=>v.trim().replace(/^@/,'').toLowerCase()).filter(Boolean);
 export async function ownerExempt(env,workspace){
- if(!workspace)return false;if(listEnv(env.BILLING_EXEMPT_WORKSPACES).includes(workspace.toLowerCase()))return true;
+ if(!workspace)return false;if(listEnv(env.BILLING_EXEMPT_WORKSPACES).concat(listEnv(env.BILLING_EXEMPT_WORKSPACES_EXTRA)).includes(workspace.toLowerCase()))return true;
  const names=listEnv(env.BILLING_EXEMPT_INSTAGRAM);if(!names.length||!env.DB)return false;
  try{return Boolean(await env.DB.prepare(`SELECT 1 FROM instagram_accounts WHERE workspace_id=? AND lower(username) IN (${names.map(()=>'?').join(',')}) LIMIT 1`).bind(workspace,...names).first());}catch{return false;}
 }
