@@ -51,8 +51,15 @@ test('memberships isolate workspaces and enforce roles; logout revokes current s
  assert.equal((await accountApi(request('/api/auth/logout',{},cookie),env)).status,200);assert.equal((await accountApi(request('/api/auth/me',null,cookie),env)).status,401);
 });
 test('unknown and existing addresses have generic recovery and registration responses',async t=>{
- const{env,sent}=setup(t);await register(env);const duplicate=await register(env);assert.deepEqual(await duplicate.json(),{ok:true,verification_required:true});assert.equal(sent.length,1);
- const known=await accountApi(request('/api/auth/resend-verification',{email}),env);const unknown=await accountApi(request('/api/auth/resend-verification',{email:'unknown@example.test'}),env);assert.equal(known.status,unknown.status);assert.deepEqual(await known.json(),await unknown.json());assert.equal(sent.length,2);
+ const{env,sent}=setup(t);await register(env);const duplicate=await register(env);assert.deepEqual(await duplicate.json(),{ok:true,verification_required:true});assert.equal(sent.length,2);
+ const known=await accountApi(request('/api/auth/resend-verification',{email}),env);const unknown=await accountApi(request('/api/auth/resend-verification',{email:'unknown@example.test'}),env);assert.equal(known.status,unknown.status);assert.deepEqual(await known.json(),await unknown.json());assert.equal(sent.length,3);
+});
+test('signing up again with an unconfirmed account sends a fresh link; a confirmed account gets the same answer and no email',async t=>{
+ const{env,db,sent}=setup(t);const failing={...env,RESEND_FETCH:async()=>Response.json({message:'unavailable'},{status:503})};assert.equal((await register(failing)).status,503);assert.equal(sent.length,0);
+ const retry=await register(env);assert.equal(retry.status,202);assert.deepEqual(await retry.json(),{ok:true,verification_required:true});assert.equal(sent.length,1);
+ assert.equal((await accountApi(request('/api/auth/verify-email',{token:tokenFrom(sent.at(-1))}),env)).status,200);
+ assert.notEqual((await db.prepare('SELECT email_verified_at FROM users').first()).email_verified_at,null);
+ const again=await register(env);assert.equal(again.status,202);assert.deepEqual(await again.json(),{ok:true,verification_required:true});assert.equal(sent.length,1);
 });
 test('provider failure never issues a session or marks email verified and can be recovered via resend',async t=>{
  const{env,db,sent}=setup(t);const failing={...env,RESEND_FETCH:async()=>Response.json({message:'unavailable'},{status:503})};assert.equal((await register(failing)).status,503);

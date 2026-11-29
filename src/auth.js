@@ -24,8 +24,11 @@ export async function accountApi(request,env){
    if(!await rateLimit(request,env,'register',email))return respond({error:'rate_limited'},429);
    if(!validEmail(email)||!validPassword(b.password))return respond({error:'invalid_registration'},400);
    if(!env.RESEND_API_KEY)return respond({error:'email_configuration_missing'},503);
-   const existing=await env.DB.prepare('SELECT id FROM users WHERE email=?').bind(email).first();
-   if(existing)return respond({ok:true,verification_required:true},202);
+   const existing=await env.DB.prepare('SELECT id,email_verified_at FROM users WHERE email=?').bind(email).first();
+   // 29/11/2026: quem tenta se cadastrar de novo com conta ainda não confirmada (1º envio falhou, fechou a página,
+   // e-mail foi para o spam) recebe um link novo. Antes a resposta dizia "verifique seu e-mail" e nada era enviado.
+   // Conta já confirmada: mesma resposta genérica e nenhum e-mail (não revela quem está cadastrado).
+   if(existing){if(!existing.email_verified_at)await issueToken(env,existing.id,'verify_email',email,b.locale);return respond({ok:true,verification_required:true},202);}
    const id=crypto.randomUUID(),workspace=crypto.randomUUID();
    const workspaceName=typeof b.workspace_name==='string'?b.workspace_name.trim().slice(0,100):'My workspace';
    const hash=await passwordHash(b.password);
