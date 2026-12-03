@@ -1,0 +1,271 @@
+import { li, flow, dm, table, comparisonTable, nichePages, vsPages, countryPages } from "./builders.mjs";
+import { COMPETITORS } from "../lib/site.mjs";
+
+const L = "es";
+const g = (o) => ({ lang: L, ...o });
+const small = (t) => `<p style="font-size:14px;color:#57526a">${t}</p>`;
+
+const home = g({ type: "home", key: "home", path: "/es", nav: "FlowNexa en español",
+  alternates: [{ hreflang: "pt-BR", path: "/", lang: "pt" }, { hreflang: "en", path: "/en", lang: "en" }, ...["es", "es-419", "es-MX", "es-AR", "es-CO", "es-CL", "es-PE"].map((h) => ({ hreflang: h, path: "/es", lang: "es" })), { hreflang: "x-default", path: "/en", lang: "en" }],
+  title: "FlowNexa | Automatización de DMs de Instagram y comentario a DM",
+  description: "Automatiza Instagram con la API oficial de Meta: comentario a DM, respuestas automáticas, historias, IA y transcripción de audios. US$ 14,90/mes fijo, 7 días gratis.",
+  kicker: "Automatización de Instagram", h1: "Responde cada comentario y DM de Instagram en automático",
+  lead: "Cuando alguien comenta una palabra clave, responde tu historia o te escribe, FlowNexa envía el mensaje correcto al instante — con la API oficial de Meta, sin pedir tu contraseña.",
+  answer: "FlowNexa es una herramienta de automatización de Instagram y Facebook: comentario a DM, respuestas automáticas, respuestas a historias, respuestas con IA y transcripción de notas de voz. Cuesta US$ 14,90/mes fijo por 10.000 mensajes, sin cobro por contacto, con 7 días de prueba gratis.",
+  sections: [
+    { h2: "Qué puedes automatizar", html: `<div class="cards"><a href="/es/comentario-a-dm"><b>Comentario a DM</b><span>Comentan LINK y reciben el enlace por DM.</span></a><a href="/es/respuestas-automaticas-instagram"><b>Respuestas automáticas</b><span>Precio, horario y preguntas frecuentes al instante.</span></a><a href="/es/automatizar-historias-instagram"><b>Respuestas a historias</b><span>Cupones, enlaces y reservas desde tus historias.</span></a><a href="/es/chatbot-instagram-ia"><b>Chatbot con IA</b><span>Responde con tus reglas y entiende audios.</span></a><a href="/es/automatizacion-messenger-facebook"><b>Facebook Messenger</b><span>Los mismos flujos en tu Página.</span></a><a href="/es/automatizar-instagram-con-claude-mcp"><b>Claude, Codex y Cursor</b><span>Tu IA arma los flujos vía MCP.</span></a></div>` },
+    { h2: "Cómo funciona", html: flow(["Conecta tu cuenta profesional de Instagram con el inicio de sesión de Meta (sin contraseña).", "Elige el disparador: comentario con palabra clave, cualquier comentario, respuesta a historia o DM.", "Escribe el mensaje: texto, imagen, video, botones con enlace y respuestas rápidas.", "Agrega lógica: esperar respuesta, caminos por respuesta o por fecha, IA y transcripción de audios.", "Prueba desde otra cuenta y publica."]) },
+    { h2: "Precio simple, sin sorpresas", html: table(["Plan", "Precio", "Cuentas de Instagram", "Mensajes al mes"], [["Pro", "US$ 14,90/mes", "1", "10.000"], ["Teams", "US$ 34,90/mes", "2", "20.000"]]) + "<p>7 días gratis en cualquier plan. Sin cobro por contacto y sin cargos automáticos por excedente: una publicación viral no cambia tu factura. <a href=\"/es/precios\">Ver precios</a>.</p>" },
+    { h2: "Para quién es", html: `<div class="cards"><a href="/es/para/tiendas-online"><b>Tiendas online</b><span>Precio, tallas y enlace en un DM.</span></a><a href="/es/para/afiliados"><b>Afiliados</b><span>Mercado Libre, Amazon y más.</span></a><a href="/es/para/infoproductores"><b>Infoproductores</b><span>Lanzamientos con carrito por fecha.</span></a><a href="/es/para/salones-y-estetica"><b>Salones y estética</b><span>Menú y reservas mientras atiendes.</span></a><a href="/es/para/inmobiliarias"><b>Inmobiliarias</b><span>Fichas y visitas.</span></a><a href="/es/para/agencias"><b>Agencias</b><span>Un espacio por cliente.</span></a></div>` },
+    { h2: "En tu país", html: `<div class="cards"><a href="/es/mexico"><b>México</b><span>Buen Fin, Hot Sale y más.</span></a><a href="/es/argentina"><b>Argentina</b><span>CyberMonday y Hot Sale.</span></a><a href="/es/colombia"><b>Colombia</b><span>Black Friday y fin de año.</span></a><a href="/es/chile"><b>Chile</b><span>CyberDay y Black Friday.</span></a><a href="/es/peru"><b>Perú</b><span>Cyber Wow y fiestas.</span></a></div>` },
+    { h2: "¿Es seguro?", html: "<p>Sí, cuando la herramienta usa la API oficial de Meta y solo responde a quien interactuó contigo. FlowNexa se conecta con el inicio de sesión de Meta, nunca ve tu contraseña y nunca envía mensajes a quien no te escribió. <a href=\"/es/guias/automatizar-instagram-es-seguro\">Guía completa</a>.</p>" },
+  ],
+  faq: [["¿El panel está en español?", "El panel de FlowNexa está en inglés y portugués; los mensajes que envías a tus clientes los escribes en el idioma que quieras, y estas guías están en español."], ["¿Hay plan gratis?", "Hay 7 días de prueba gratis en cualquier plan. Se pide la tarjeta al inicio y no se cobra nada antes del día 8."], ["¿En qué se diferencia de ManyChat?", "ManyChat cobra por contactos activos (Pro US$ 39/mes mensual para 2.500 contactos); FlowNexa cuesta US$ 14,90/mes fijo por 10.000 mensajes, con IA incluida. <a href=\"/es/alternativa-a-manychat\">Ver comparación</a>."]],
+  related: ["/es/comentario-a-dm", "/es/respuestas-automaticas-instagram", "/es/precios", "/es/alternativa-a-manychat"] });
+
+const features = [
+  g({ type: "feature", key: "pillar", path: "/es/automatizar-instagram", nav: "Automatizar Instagram",
+    title: "Automatizar Instagram: DMs, comentarios e IA | FlowNexa",
+    description: "Cómo automatizar Instagram con la API oficial de Meta: comentario a DM, respuestas automáticas, historias, IA y audios. US$ 14,90/mes, 7 días gratis.",
+    kicker: "Automatización de Instagram", h1: "Automatizar Instagram: comentarios, historias y DMs en piloto automático",
+    lead: "Convierte comentarios y mensajes de Instagram en conversaciones automáticas, sin perder el tono de tu marca ni arriesgar tu cuenta.",
+    answer: "Automatizar Instagram es usar software que envía mensajes directos por ti cuando pasa algo: un comentario con palabra clave, una respuesta a tu historia o un DM nuevo. FlowNexa lo hace con la API oficial de Meta, sin tu contraseña, por US$ 14,90/mes fijo.",
+    sections: [
+      { h2: "Lo que puedes automatizar", html: li(["<strong>Comentario a DM:</strong> comentan la palabra en una publicación o Reel y reciben el mensaje. <a href=\"/es/comentario-a-dm\">Cómo funciona</a>.", "<strong>Respuestas automáticas en DMs:</strong> bienvenida, preguntas frecuentes y “¿precio?” al instante. <a href=\"/es/respuestas-automaticas-instagram\">Respuestas automáticas</a>.", "<strong>Historias:</strong> quien responde tu historia sigue la conversación por DM. <a href=\"/es/automatizar-historias-instagram\">Automatizar historias</a>.", "<strong>IA y audios:</strong> la IA responde con tus instrucciones y las notas de voz se transcriben. <a href=\"/es/chatbot-instagram-ia\">Chatbot con IA</a>.", "<strong>Facebook:</strong> Messenger y comentarios de tu Página. <a href=\"/es/automatizacion-messenger-facebook\">Messenger</a>."]) },
+      { h2: "Cómo es un flujo", html: flow(["<strong>Disparador:</strong> comentario con palabra, cualquier comentario, respuesta a historia o DM.", "<strong>Respuesta pública</strong> (opcional): “¡Te lo mandé por DM!”.", "<strong>Mensajes:</strong> texto, imagen, video, audio, botones con enlace y respuestas rápidas.", "<strong>Lógica:</strong> esperar respuesta, caminos por respuesta o por fecha.", "<strong>IA y audio:</strong> transcribir, responder con IA o pasar a una persona."]) },
+      { h2: "Errores que bloquean cuentas (y cómo evitarlos)", html: li(["Herramientas que piden tu contraseña: usa solo inicio de sesión de Meta.", "DMs masivos a quien no te escribió: no los envíes.", "Promesas de seguidores o likes automáticos: son bots, no automatización oficial."]) },
+    ],
+    faq: [["¿Se puede automatizar Instagram gratis?", "Meta Business Suite tiene respuestas instantáneas y preguntas frecuentes gratis, pero no comentario a DM. Algunas herramientas tienen planes gratis limitados; FlowNexa tiene 7 días gratis."], ["¿Se pueden enviar mensajes automáticos a nuevos seguidores?", "No con la API oficial: Meta no avisa a las aplicaciones cuando alguien te sigue. <a href=\"/es/guias/mensaje-automatico-nuevos-seguidores\">Más detalles</a>."]],
+    related: ["/es/comentario-a-dm", "/es/respuestas-automaticas-instagram", "/es/precios", "/es/mejores-herramientas-automatizar-instagram"] }),
+
+  g({ type: "feature", key: "comment", path: "/es/comentario-a-dm", nav: "Comentario a DM",
+    title: "Comentario a DM en Instagram: envía DMs automáticos | FlowNexa",
+    description: "Envía un DM automático a quien comente una palabra clave en tu publicación o Reel: respuesta pública + enlace con botón + IA. API oficial de Meta, US$ 14,90/mes.",
+    kicker: "Comentario a DM", h1: "Comentario a DM: envía un mensaje a todos los que comentan",
+    lead: "Pide “comenta LINK” y FlowNexa responde en el comentario y envía el enlace por DM — en segundos, a cualquier hora, en las publicaciones y Reels que elijas.",
+    answer: "Comentario a DM es la automatización que envía un mensaje directo a quien comenta una palabra clave en tu publicación o Reel. FlowNexa lo hace con la API oficial de Meta: responde el comentario, envía botones y enlaces y sigue la conversación con IA.",
+    sections: [
+      { h2: "Por qué funciona", html: li(["Los comentarios le dicen a Instagram que tu contenido interesa: llega a más gente.", "El enlace llega al DM, donde la persona sí hace clic.", "La conversación abre una ventana para responder dudas.", "Sabes qué publicación generó cada conversación."]) },
+      { h2: "Configúralo en cinco pasos", html: flow(["Empieza la prueba y conecta Instagram con el inicio de sesión de Meta.", "Crea un flujo con el disparador “comentario con palabra clave” y escribe las palabras (LINK, PRECIO, LO QUIERO).", "Elige las publicaciones: algunas o todas.", "Escribe la respuesta pública y el DM con un botón al enlace.", "Comenta desde otra cuenta para probar y publica."]) },
+      { h2: "Ejemplo", html: dm("Comentario", "lo quiero 🙌") + dm("Respuesta pública · FlowNexa", "¡Enviado! Revisa tus DMs 💌") + dm("DM · FlowNexa", "Aquí tienes el enlace 👉 [Abrir]. ¿Quieres recibir las próximas ofertas? [Sí] [Ahora no]") },
+      { h2: "Límites de Instagram", html: "<p>Instagram permite una respuesta privada por comentario, dentro de los 7 días posteriores. Cuando la persona responde, la conversación sigue dentro de la ventana de mensajes. FlowNexa respeta estas reglas. Pro incluye 10.000 mensajes al mes.</p>" },
+    ],
+    faq: [["¿Funciona en Reels?", "Sí, en publicaciones, Reels y carruseles."], ["¿Importan las mayúsculas o los acentos?", "Las mayúsculas no; los acentos sí. Si usas MENÚ, agrega también MENU."], ["¿En qué se diferencia de ManyChat?", "La función es parecida; el precio no. ManyChat cobra por contactos activos; FlowNexa cuesta US$ 14,90/mes fijo. <a href=\"/es/vs/manychat\">FlowNexa vs ManyChat</a>."]],
+    related: ["/es/guias/como-enviar-dm-a-quien-comenta", "/es/guias/palabras-clave-comentario-a-dm", "/es/para/afiliados", "/es/respuestas-automaticas-instagram"] }),
+
+  g({ type: "feature", key: "autoreply", path: "/es/respuestas-automaticas-instagram", nav: "Respuestas automáticas en Instagram",
+    title: "Respuestas automáticas en Instagram: DMs y comentarios | FlowNexa",
+    description: "Configura respuestas automáticas en Instagram para DMs y comentarios: respuestas al instante, preguntas frecuentes, botones, mensajes de ausencia por fecha e IA.",
+    kicker: "Respuestas automáticas", h1: "Respuestas automáticas en Instagram para DMs y comentarios",
+    lead: "Responde “¿precio?”, “¿están abiertos?” y “¿cómo funciona?” al instante, en DMs y comentarios, con mensajes que escribes una sola vez.",
+    answer: "Instagram tiene respuestas automáticas básicas en Meta Business Suite (respuesta instantánea, ausencia y preguntas frecuentes). Para responder comentarios por palabra clave, usar botones, caminos e IA necesitas una herramienta en la API de Meta como FlowNexa.",
+    sections: [
+      { h2: "Funciones de Instagram vs FlowNexa", html: table(["", "Instagram / Meta Business Suite", "FlowNexa"], [["Respuesta al primer mensaje", "Sí", "Sí"], ["Respuestas guardadas / preguntas frecuentes", "Sí", "Sí, con botones"], ["Respuesta automática a comentarios con palabra", "Limitado", "Sí, pública + DM"], ["Caminos según la respuesta", "No", "Sí"], ["Mensajes de ausencia y campañas por fecha", "Básico", "Sí, por calendario"], ["Respuestas con IA", "No", "Sí"], ["Transcripción de audios", "No", "Sí"]]) + small("Meta cambia las funciones nativas con el tiempo; revisa Meta Business Suite para ver lo que tiene tu cuenta.") },
+      { h2: "Ejemplos de respuestas automáticas para clientes", html: li(["<strong>Bienvenida:</strong> “¡Hola! Gracias por escribirnos 😊 ¿En qué te ayudamos? [Precios] [Horarios] [Hablar con alguien]”", "<strong>Ausencia:</strong> “Ahora estamos fuera (atendemos de 9 a 18 h), pero ya puedes reservar aquí 👉 [enlace]”", "<strong>Pedido de enlace:</strong> “¡Aquí está! 👉 [enlace]. Cualquier duda, responde este mensaje.”", "<strong>Precio:</strong> “Cuesta $X. ¿Te envío las formas de pago?”"]) },
+      { h2: "Ejemplo para una pyme", html: dm("Cliente", "hola cuanto sale la limpieza facial?") + dm("FlowNexa", "¡Hola! La limpieza facial completa cuesta $650 (60 min). ¿Quieres reservar? [Reservar] [Ver tratamientos] [Hablar con el equipo]") },
+    ],
+    faq: [["¿Cómo poner respuestas automáticas en Instagram?", "Para una bienvenida simple, usa la respuesta instantánea de Meta Business Suite. Para comentarios por palabra, botones e IA, conecta FlowNexa y crea un flujo. <a href=\"/es/guias/como-configurar-respuestas-automaticas-instagram\">Paso a paso</a>."], ["¿Cómo quitar o cambiar las respuestas automáticas?", "En Meta Business Suite: Bandeja de entrada → Automatizaciones → editar o desactivar. En FlowNexa: abre el flujo y pausa o edita."]],
+    related: ["/es/guias/como-configurar-respuestas-automaticas-instagram", "/es/comentario-a-dm", "/es/chatbot-instagram-ia", "/es/para/salones-y-estetica"] }),
+
+  g({ type: "feature", key: "story", path: "/es/automatizar-historias-instagram", nav: "Automatizar historias",
+    title: "Automatizar respuestas a historias de Instagram | FlowNexa",
+    description: "Envía un DM automático a quien responda tu historia de Instagram con una palabra clave: enlaces, cupones y reservas. API oficial de Meta, desde US$ 14,90/mes.",
+    kicker: "Historias", h1: "Automatiza las respuestas a tus historias de Instagram",
+    lead: "Las historias duran 24 horas; tu respuesta no puede esperar. Cuando alguien responde con tu palabra clave, FlowNexa envía el DM al instante.",
+    answer: "La automatización de historias envía un DM cuando alguien responde a tu historia, normalmente con una palabra como LINK o CUPON. En FlowNexa es un punto de entrada que agregas a cualquier flujo.",
+    sections: [
+      { h2: "Ideas para historias", html: li(["“Responde LINK y te mando el producto.”", "“Responde CUPON para 10% hoy.”", "“Responde 1, 2 o 3 para votar” — y cada uno recibe lo que eligió.", "“Responde TURNO para ver horarios de la semana.”"]) },
+      { h2: "Cómo configurarlo", html: flow(["Abre o crea un flujo en FlowNexa.", "Agrega la entrada “respuesta a historia” y las palabras.", "Escribe el DM con un botón al enlace o cupón.", "Publica la historia con una llamada clara y prueba desde otra cuenta."]) },
+    ],
+    faq: [["¿Historias y comentarios pueden usar el mismo flujo?", "Sí. Agrega ambas entradas y la misma palabra funciona en todo."]],
+    related: ["/es/comentario-a-dm", "/es/respuestas-automaticas-instagram", "/es/para/infoproductores"] }),
+
+  g({ type: "feature", key: "ai", path: "/es/chatbot-instagram-ia", nav: "Chatbot para Instagram con IA",
+    title: "Chatbot para Instagram con IA + transcripción de audios | FlowNexa",
+    description: "Chatbot con IA para los DMs de Instagram: responde con tus instrucciones, transcribe notas de voz y pasa a tu equipo. Incluido en FlowNexa desde US$ 14,90/mes.",
+    kicker: "Respuestas con IA", h1: "Un chatbot para Instagram con IA que sigue tus reglas",
+    lead: "Agrega un paso de IA a cualquier flujo. Responde dudas con las instrucciones que escribes — precios, políticas, tono — y también entiende audios.",
+    answer: "La respuesta con IA de FlowNexa es un paso dentro del flujo: escribes instrucciones (qué vendes, precios, qué nunca decir) y la IA responde los DMs dentro de esas reglas. Un paso de transcripción convierte las notas de voz en texto antes, para que la IA pueda responderlas.",
+    sections: [
+      { h2: "Qué hace la IA", html: li(["Responde dudas después del comentario a DM o la respuesta a historia.", "Usa tus instrucciones y la conversación hasta ese momento.", "Se puede encadenar para que la conversación siga natural.", "Funciona junto a botones y al paso a una persona."]) },
+      { h2: "Notas de voz, por fin respondidas", html: "<p>Muchos clientes mandan audios. El paso <strong>transcribir audio</strong> convierte la nota de voz en texto y el siguiente paso la trata como cualquier mensaje.</p>" },
+      { h2: "Ejemplo de instrucciones", html: dm("Instrucciones", "Atiendes a Estudio Luna, un salón de uñas en Guadalajara. Gel $350, acrílico $550. Enlace de reserva: [enlace]. Responde en 2 frases cortas. Nunca prometas turno el mismo día. Si alguien está molesto, di que alguien del equipo responderá.") },
+    ],
+    faq: [["¿La IA está incluida?", "Sí. Los pasos de IA y transcripción están en el editor de los planes de FlowNexa; los mensajes cuentan en el límite mensual."], ["¿En qué idioma responde?", "En el que le indiques; puedes pedirle que responda en el idioma del cliente."]],
+    related: ["/es/respuestas-automaticas-instagram", "/es/automatizar-instagram-con-claude-mcp", "/es/para/inmobiliarias", "/es/vs/chatfuel"] }),
+
+  g({ type: "feature", key: "mcp", path: "/es/automatizar-instagram-con-claude-mcp", nav: "Automatizar Instagram con Claude (MCP)",
+    title: "Automatizar Instagram con Claude, Codex y Cursor (MCP) | FlowNexa",
+    description: "Conecta Claude Code, Codex o Cursor a la automatización de Instagram: el servidor MCP de FlowNexa deja que tu IA cree, valide y publique flujos de comentario a DM.",
+    kicker: "MCP", h1: "Automatiza Instagram con Claude Code, Codex y Cursor",
+    lead: "FlowNexa tiene un servidor MCP remoto. Conecta tu agente de IA a tu espacio y pídele en español: “crea un comentario a DM para mi último Reel”.",
+    answer: "Sí: conecta Claude Code (o Codex, Cursor u otro cliente MCP) al servidor MCP de FlowNexa en https://flownex.online/mcp con la clave de tu espacio. El agente crea flujos como borrador, los valida y los publica cuando apruebas.",
+    sections: [
+      { h2: "Qué puede hacer tu agente", html: li(["Leer el resumen del espacio, tu perfil, publicaciones y comentarios recientes.", "Consultar la guía de pasos y las plantillas y diseñar el flujo.", "Validar el flujo y crearlo como borrador.", "Publicar en Instagram o Facebook solo cuando lo pidas.", "Revisar la actividad reciente."]) },
+      { h2: "Conéctalo en dos minutos", html: flow(["En el panel, abre la sección de agente de IA / MCP y crea la clave del espacio.", "Copia el comando que muestra el panel para Claude Code o Codex (URL https://flownex.online/mcp con encabezado “Authorization: Bearer”).", "Pide: “Lee mis 5 últimas publicaciones y crea un borrador de comentario a DM en la que tiene más comentarios.”", "Revisa el borrador en el editor visual y publica."]) },
+    ],
+    faq: [["¿Funciona con ChatGPT?", "FlowNexa usa el protocolo MCP estándar por HTTPS; cualquier cliente que acepte servidores MCP remotos con token puede conectarse. Documentamos Claude Code, Codex y Cursor."], ["¿El agente publica posts?", "No. Gestiona flujos de automatización (respuestas en DMs y comentarios), no publicaciones."]],
+    related: ["/es/chatbot-instagram-ia", "/es/para/agencias", "/es/automatizar-instagram"] }),
+
+  g({ type: "feature", key: "messenger", path: "/es/automatizacion-messenger-facebook", nav: "Automatización de Messenger",
+    title: "Automatización de Facebook Messenger y comentarios | FlowNexa",
+    description: "Automatiza Facebook Messenger y los comentarios de tu Página con los mismos flujos de Instagram: palabras clave, botones e IA. API oficial de Meta, US$ 14,90/mes.",
+    kicker: "Facebook", h1: "Automatización de Facebook Messenger y comentarios",
+    lead: "Muchos clientes todavía escriben a tu Página de Facebook. Reutiliza tus flujos de Instagram en Messenger y en los comentarios.",
+    answer: "FlowNexa conecta Páginas de Facebook con la API oficial de Meta y responde conversaciones de Messenger y comentarios de la Página con los mismos flujos visuales de Instagram.",
+    sections: [
+      { h2: "Qué automatizar en Facebook", html: li(["Respuestas automáticas en Messenger: bienvenida, dudas, botones y enlaces.", "Respuesta a comentarios de la Página con mensaje privado.", "Importar un flujo de Instagram para usarlo en Messenger."]) },
+    ],
+    faq: [["¿Necesito una Página de Facebook?", "Sí, conectada con el inicio de sesión de Meta."], ["¿Los mensajes de Facebook se cuentan aparte?", "Cuentan en el mismo límite mensual que Instagram."]],
+    related: ["/es/automatizar-instagram", "/es/para/restaurantes", "/es/respuestas-automaticas-instagram"] }),
+
+  g({ type: "feature", key: "pricing", path: "/es/precios", nav: "Precios",
+    title: "Precios de FlowNexa: automatización de Instagram desde US$ 14,90",
+    description: "Precios de FlowNexa: Pro US$ 14,90/mes (1 cuenta, 10.000 mensajes) y Teams US$ 34,90/mes (2 cuentas, 20.000). Sin cobro por contacto. 7 días de prueba gratis.",
+    kicker: "Precios", h1: "Precios simples para automatizar Instagram",
+    lead: "Dos planes, precio fijo mensual y ninguna sorpresa cuando una publicación se vuelve viral.",
+    answer: "FlowNexa Pro cuesta US$ 14,90/mes (1 cuenta de Instagram, 10.000 mensajes al mes) y Teams US$ 34,90/mes (2 cuentas, 20.000 mensajes). Ambos con 7 días gratis, sin cobro por contacto ni cargos por excedente.",
+    sections: [
+      { h2: "Planes", html: table(["", "Pro", "Teams"], [["Precio", "US$ 14,90/mes", "US$ 34,90/mes"], ["Cuentas de Instagram", "1", "2"], ["Mensajes enviados por mes calendario", "10.000", "20.000"], ["Comentario a DM, historias y DMs", "✓", "✓"], ["Flujos visuales, botones y respuestas rápidas", "✓", "✓"], ["Campañas por calendario", "✓", "✓"], ["IA y transcripción de audios", "✓", "✓"], ["Facebook Messenger y comentarios", "✓", "✓"], ["MCP para Claude Code, Codex y Cursor", "✓", "✓"]]) + "<p>Hay opción anual en la sección de planes. Precio de fundador para los primeros 100 suscriptores, fijo mientras la suscripción siga activa.</p>" },
+      { h2: "Cómo funciona la prueba", html: li(["7 días gratis en cualquier plan.", "Se pide la tarjeta al inicio; no se cobra nada antes del día 8.", "Cancela cuando quieras desde el portal de cobros."]) },
+      { h2: "Comparado con otras herramientas", html: comparisonTable("es", ["manychat", "instantdm", "linkdm"]) + small("Precios de la competencia revisados en sus páginas oficiales el 3 de diciembre de 2026.") },
+    ],
+    faq: [["¿Cobran en pesos?", "Los planes se cobran en dólares (USD); tu banco hace la conversión. Mira el precio aproximado en <a href=\"/es/mexico\">México</a>, <a href=\"/es/argentina\">Argentina</a>, <a href=\"/es/colombia\">Colombia</a>, <a href=\"/es/chile\">Chile</a> y <a href=\"/es/peru\">Perú</a>."], ["¿Cobran por contacto?", "No. El precio no crece con tu audiencia."], ["¿Qué pasa si llego al límite?", "Los envíos se pausan hasta el siguiente mes o hasta que cambies de plan. No hay cobros automáticos por excedente."]],
+    related: ["/es/manychat-precios", "/es/alternativa-a-manychat", "/es/mejores-herramientas-automatizar-instagram", "/es/automatizar-instagram"] }),
+];
+
+const compare = [
+  g({ type: "vs", key: "alt", path: "/es/alternativa-a-manychat", nav: "Alternativa a ManyChat",
+    title: "Alternativa a ManyChat para Instagram: US$ 14,90 fijo | FlowNexa",
+    description: "¿Buscas una alternativa a ManyChat para Instagram? FlowNexa: comentario a DM, historias, IA y audios por US$ 14,90/mes fijo, sin cobro por contactos activos.",
+    kicker: "Alternativa a ManyChat", h1: "La alternativa a ManyChat con precio fijo",
+    lead: "Si tu factura de ManyChat sube cada vez que un Reel se vuelve viral, FlowNexa te da las automatizaciones principales de Instagram por un precio mensual fijo.",
+    answer: "FlowNexa es una alternativa a ManyChat enfocada en Instagram y Facebook. Cuesta US$ 14,90/mes fijo por 10.000 mensajes — el plan Pro de ManyChat cuesta US$ 39/mes mensual por 2.500 contactos activos, más cargos por contacto adicional — e incluye respuestas con IA y transcripción de audios.",
+    sections: [
+      { h2: "Por qué buscan alternativas a ManyChat", html: li(["<strong>Precio por contactos:</strong> desde el 2 de marzo de 2026, Pro cuesta US$ 39/mes (mensual) por 2.500 contactos activos, con cargos extra.", "<strong>Complejidad:</strong> muchas cuentas solo necesitan comentario a DM, historias y preguntas frecuentes.", "<strong>IA aparte:</strong> la IA de ManyChat es un complemento de pago."]) },
+      { h2: "FlowNexa vs ManyChat", html: comparisonTable("es", ["manychat"]) + small(`Revisado en la <a href="${COMPETITORS.manychat.url}" rel="nofollow noopener">página de precios de ManyChat</a> el 3 de diciembre de 2026.`) },
+      { h2: "Otras alternativas a ManyChat", html: li(["<a href=\"/es/vs/instantdm\">InstantDM</a> — el precio fijo más bajo (US$ 9,99) y plan gratis.", "<a href=\"/es/vs/linkdm\">LinkDM</a> — plan gratis con 1.000 DMs al mes.", "<a href=\"/es/vs/inro\">Inrō</a> — CRM de Instagram con IA, cobra por contacto en euros.", "<a href=\"/es/vs/chatfuel\">Chatfuel</a> — mejor si tu canal principal es WhatsApp.", "<a href=\"/es/vs/superprofile\">SuperProfile</a> — AutoDMs gratis para creadores."]) + "<p>Ranking completo: <a href=\"/es/mejores-herramientas-automatizar-instagram\">mejores herramientas para automatizar Instagram</a>.</p>" },
+      { h2: "Cómo pasar de ManyChat a FlowNexa", html: flow(["Anota tus palabras clave y mensajes de ManyChat.", "Empieza la prueba de FlowNexa y conecta Instagram.", "Arma cada flujo (o pídele a Claude Code, vía MCP, que lo redacte).", "Apaga la automatización de esa palabra en ManyChat y publica en FlowNexa.", "Prueba con un comentario desde otra cuenta."]) },
+    ],
+    faq: [["¿FlowNexa es más barato que ManyChat?", "Para la mayoría de cuentas con más de unos cientos de contactos al mes, sí: US$ 14,90 fijo contra US$ 39/mes (mensual) por 2.500 contactos en ManyChat Pro."], ["¿Hay una alternativa gratis a ManyChat?", "LinkDM, InstantDM y SuperProfile tienen planes gratis. FlowNexa tiene 7 días de prueba."], ["¿ManyChat es seguro?", "Sí, es socio oficial de Meta. FlowNexa también usa la API oficial."], ["¿ManyChat vs Kommo, Wati o Respond.io?", "Kommo, Wati y Respond.io son plataformas de atención multicanal centradas en WhatsApp y CRM. Si solo necesitas Instagram y Messenger, una herramienta enfocada como FlowNexa es más simple y económica."]],
+    related: ["/es/vs/manychat", "/es/manychat-precios", "/es/mejores-herramientas-automatizar-instagram", "/es/precios"] }),
+
+  g({ type: "vs", key: "mcprice", path: "/es/manychat-precios", nav: "ManyChat: precios",
+    title: "ManyChat precios 2026: ¿cuánto cuesta y es gratis? | FlowNexa",
+    description: "Cuánto cuesta ManyChat en 2026: plan gratis, Pro a US$ 39/mes por 2.500 contactos, cargos extra por contacto y una alternativa de precio fijo desde US$ 14,90.",
+    kicker: "Guía de precios", h1: "ManyChat precios 2026: cuánto cuesta y si es gratis",
+    lead: "ManyChat cambió sus precios el 2 de marzo de 2026. Aquí están los planes, qué es un “contacto activo” y cómo estimar tu factura.",
+    answer: "ManyChat tiene un plan gratis hasta 25 contactos activos al mes. El plan Pro cuesta US$ 39/mes mensual (US$ 29/mes anual) e incluye 2.500 contactos activos; por encima cobra por contacto. Se cobra en dólares en México, Argentina, Colombia, Chile y Perú.",
+    sections: [
+      { h2: "Planes de ManyChat (revisado el 3/12/2026)", html: table(["Plan", "Qué incluye"], [["Gratis", "Hasta 25 contactos activos al mes"], ["Essential", "Plan de pago de entrada (límites en el sitio de ManyChat)"], ["Pro", "US$ 39/mes mensual o US$ 29/mes anual, 2.500 contactos activos"], ["Business / Advanced", "Más contactos y funciones"]]) + small(`Fuente: <a href="${COMPETITORS.manychat.url}" rel="nofollow noopener">manychat.com/pricing</a>. Cuentas antiguas pueden ver el precio anterior de US$ 15.`) },
+      { h2: "¿Qué es un contacto activo?", html: "<p>Cada persona con la que tu cuenta interactuó en el mes. Si un Reel se vuelve viral y comentan 3.000 personas, todas pueden ser contactos activos: por eso la factura sube después de un viral.</p>" },
+      { h2: "Ejemplo de un mes viral", html: "<p>4.000 personas comentan tu palabra en el mes. En un plan por contactos, pasas de 2.500 y pagas extra. En FlowNexa Pro, 4.000 conversaciones de dos mensajes (respuesta pública + DM) son 8.000 mensajes: dentro de los 10.000 incluidos por US$ 14,90.</p>" },
+    ],
+    faq: [["¿ManyChat es gratis?", "Tiene plan gratis hasta 25 contactos activos al mes: sirve para probar, no para una cuenta que crece."], ["¿Cuánto cuesta ManyChat en México?", "ManyChat cobra en dólares; en pesos depende del tipo de cambio y de tu banco."], ["¿Cómo cancelar la suscripción de ManyChat?", "Desde la configuración de facturación de tu cuenta de ManyChat."]],
+    related: ["/es/alternativa-a-manychat", "/es/vs/manychat", "/es/precios", "/es/mejores-herramientas-automatizar-instagram"] }),
+
+  g({ type: "vs", key: "best", path: "/es/mejores-herramientas-automatizar-instagram", nav: "Mejores herramientas para automatizar Instagram",
+    title: "7 mejores herramientas para automatizar Instagram en 2026",
+    description: "Las mejores herramientas para automatizar Instagram en 2026: precio, plan gratis e IA. ManyChat, InstantDM, LinkDM, Inrō, Chatfuel, SuperProfile y FlowNexa.",
+    kicker: "Comparación", h1: "Las mejores herramientas para automatizar Instagram en 2026",
+    lead: "Todas usan la API oficial de Meta y envían DMs a quien comenta. Cambian en modelo de precio, plan gratis e IA. Nosotros hacemos FlowNexa, así que nos limitamos a datos de sus páginas de precios.",
+    answer: "Mayor ecosistema: ManyChat. Precio fijo más bajo: InstantDM. Mejor plan gratis: LinkDM. Mejor para WhatsApp: Chatfuel. Precio fijo con IA y transcripción de audios incluidas: FlowNexa.",
+    sections: [
+      { h2: "Comparación rápida", html: table(["Herramienta", "Modelo", "Plan de pago de entrada", "Gratis"], [["FlowNexa", "Fijo", "US$ 14,90/mes (10.000 mensajes)", "7 días de prueba"], ["ManyChat", "Por contacto activo", "US$ 39/mes (2.500 contactos)", "Hasta 25 contactos"], ["InstantDM", "Fijo", "US$ 9,99/mes", "Plan gratis"], ["LinkDM", "Por DMs/cuentas", "US$ 19/mes", "1.000 DMs/mes"], ["Inrō", "Por contacto activo", "12,99 €/mes", "100 contactos/mes"], ["Chatfuel", "Plan + uso de IA", "US$ 18/mes anual", "Prueba"], ["SuperProfile", "Gratis + pago", "US$ 29/mes", "AutoDMs gratis en Reels"]]) + small("Precios de las páginas oficiales el 3 de diciembre de 2026.") },
+      { h2: "Cómo elegir", html: li(["¿Necesitas WhatsApp o TikTok? ManyChat, Chatfuel o InstantDM.", "¿Quieres empezar gratis? LinkDM, InstantDM o SuperProfile.", "¿Quieres factura fija con IA incluida? FlowNexa.", "Siempre: API oficial de Meta y nunca compartir tu contraseña."]) },
+      { h2: "Comparaciones detalladas", html: `<div class="cards"><a href="/es/vs/manychat"><b>FlowNexa vs ManyChat</b></a><a href="/es/vs/instantdm"><b>FlowNexa vs InstantDM</b></a><a href="/es/vs/linkdm"><b>FlowNexa vs LinkDM</b></a><a href="/es/vs/inro"><b>FlowNexa vs Inrō</b></a><a href="/es/vs/chatfuel"><b>FlowNexa vs Chatfuel</b></a><a href="/es/vs/superprofile"><b>FlowNexa vs SuperProfile</b></a></div>` },
+    ],
+    faq: [["¿Cuál es la mejor herramienta para automatizar Instagram?", "Depende: ManyChat por ecosistema, InstantDM por precio, LinkDM por plan gratis, FlowNexa por precio fijo con IA."], ["¿Son seguras?", "Todas las de esta lista usan la API oficial. Evita herramientas que piden tu contraseña o prometen seguidores."]],
+    related: ["/es/alternativa-a-manychat", "/es/manychat-precios", "/es/precios", "/es/vs/manychat"] }),
+];
+
+const guides = [
+  g({ type: "guide", key: "g-setup-autoreply", path: "/es/guias/como-configurar-respuestas-automaticas-instagram", nav: "Cómo configurar respuestas automáticas",
+    title: "Cómo configurar respuestas automáticas en Instagram (2026)",
+    description: "Paso a paso para poner respuestas automáticas en Instagram: gratis con Meta Business Suite y por palabra clave en comentarios con FlowNexa, y cómo quitarlas.",
+    h1: "Cómo configurar respuestas automáticas en Instagram",
+    lead: "Dos formas: la opción gratis de Instagram para una bienvenida simple, y una herramienta para comentarios por palabra, botones e IA.",
+    answer: "Para una bienvenida simple, entra a Meta Business Suite → Bandeja de entrada → Automatizaciones y activa la respuesta instantánea. Para responder comentarios por palabra clave, con botones e IA, conecta FlowNexa con el inicio de sesión de Meta y crea un flujo.",
+    sections: [
+      { h2: "Opción 1: gratis con Meta Business Suite", html: flow(["Entra a Meta Business Suite (business.facebook.com) con la cuenta vinculada a tu Instagram.", "Ve a Bandeja de entrada → Automatizaciones.", "Activa la respuesta instantánea o el mensaje de ausencia y elige Instagram.", "Agrega preguntas frecuentes si aparecen para tu cuenta."]) + small("Los nombres de los menús pueden cambiar.") },
+      { h2: "Opción 2: por palabra clave con FlowNexa", html: flow(["Empieza los 7 días gratis y conecta Instagram.", "Crea un flujo: disparador “comentario con palabra” o “cualquier DM”.", "Escribe la respuesta, los botones y (opcional) un paso de IA.", "Prueba desde otra cuenta y publica."]) },
+      { h2: "Cómo cambiar, desactivar o eliminar respuestas automáticas", html: "<p>En Meta Business Suite: Bandeja de entrada → Automatizaciones → editar o desactivar. En FlowNexa: abre el flujo y pausa, o edita y publica de nuevo.</p>" },
+    ],
+    faq: [["¿Por qué no funcionan mis respuestas automáticas?", "Revisa que la cuenta sea profesional, que la automatización esté activa y que la conexión de Instagram siga vigente. Los comentarios de más de 7 días no reciben respuesta privada."]],
+    related: ["/es/respuestas-automaticas-instagram", "/es/comentario-a-dm", "/es/chatbot-instagram-ia"] }),
+
+  g({ type: "guide", key: "g-comment", path: "/es/guias/como-enviar-dm-a-quien-comenta", nav: "Cómo enviar DM a quien comenta",
+    title: "Cómo enviar un DM automático a quien comenta en Instagram",
+    description: "Cómo enviar un DM automático a todos los que comentan tu publicación o Reel: configuración, palabra clave vs cualquier comentario, límites de 7 días y ejemplos.",
+    h1: "Cómo enviar un DM automático a quien comenta en Instagram",
+    lead: "El clásico “comenta LO QUIERO y te lo mando”: cómo funciona, cómo configurarlo en minutos y cómo escribir un DM que la gente abre.",
+    answer: "Usa una herramienta de comentario a DM con la API oficial de Meta. En FlowNexa: crea un flujo, elige “comentario con palabra” (o “cualquier comentario”), selecciona las publicaciones, escribe la respuesta pública y el DM con el enlace, y publica.",
+    sections: [
+      { h2: "¿Palabra clave o cualquier comentario?", html: table(["Opción", "Cuándo", "Cuidado"], [["Palabra (LO QUIERO)", "Cuando pides comentar una palabra", "Elige una palabra poco común"], ["Cualquier comentario", "Sorteos, lanzamientos", "Todos reciben DM, incluso “qué lindo”"]]) },
+      { h2: "Configuración en FlowNexa", html: flow(["Crea un flujo → disparador “Comentario”.", "Escribe las palabras separadas por coma (las mayúsculas no importan; los acentos sí).", "Elige publicaciones y Reels (o todas).", "Escribe una respuesta pública corta (opcional).", "Escribe el DM: una frase + botón con el enlace.", "Prueba, publica y di la palabra en el video."]) },
+      { h2: "Límites de Instagram", html: li(["Una respuesta privada por comentario.", "Dentro de los 7 días posteriores al comentario.", "Si la persona responde, la conversación sigue dentro de la ventana de mensajes."]) },
+    ],
+    faq: [["¿Funciona en publicaciones viejas?", "Sí, para comentarios nuevos. No escribe a quien comentó antes de activar el flujo."]],
+    related: ["/es/comentario-a-dm", "/es/guias/palabras-clave-comentario-a-dm", "/es/para/afiliados"] }),
+
+  g({ type: "guide", key: "g-keywords", path: "/es/guias/palabras-clave-comentario-a-dm", nav: "Palabras clave para comentario a DM",
+    title: "50 palabras clave para comentario a DM en Instagram",
+    description: "Ideas de palabras clave para enviar DMs automáticos en Instagram por nicho: tiendas, afiliados, coaches, inmobiliarias, salones, gimnasios y restaurantes.",
+    h1: "Palabras clave para comentario a DM: 50 ideas",
+    lead: "La palabra clave es toda tu llamada a la acción. Estas son cortas, poco comunes y fáciles de escribir en el celular.",
+    answer: "Una buena palabra clave es corta, fácil de escribir, no es algo que la gente ya comenta y coincide con lo que recibirá: LINK, PRECIO, LO QUIERO, RECETA, VISITA o MENU.",
+    sections: [
+      { h2: "Palabras por nicho", html: table(["Nicho", "Palabras"], [["Afiliados", "LO QUIERO, LINK, OFERTA, CUPON"], ["Tiendas online", "PRECIO, TALLA, TIENDA, DROP"], ["Infoproductores", "CLASE, LISTA, QUIERO, EBOOK"], ["Coaches", "PLAN, GUIA, LLAMADA, EMPEZAR"], ["Inmobiliarias", "VISITA, PRECIO, FICHA, PLANO"], ["Salones", "PRECIOS, TURNO, PROMO"], ["Gimnasios", "EMPEZAR, PLAN, CLASE"], ["Restaurantes", "MENU, PEDIDO, RESERVA"]]) },
+      { h2: "Reglas", html: li(["Una o dos palabras, sin acentos o con ambas versiones.", "Nada de reacciones comunes (“lindo”, “wow”).", "Una por publicación si quieres medir qué convierte."]) },
+    ],
+    faq: [["¿Distingue mayúsculas?", "No. Los acentos sí: agrega MENÚ y MENU."]],
+    related: ["/es/comentario-a-dm", "/es/guias/como-enviar-dm-a-quien-comenta", "/es/para/tiendas-online"] }),
+
+  g({ type: "guide", key: "g-safe", path: "/es/guias/automatizar-instagram-es-seguro", nav: "¿Automatizar Instagram es seguro?",
+    title: "¿Automatizar Instagram es seguro? ¿Te pueden bloquear?",
+    description: "¿Automatizar Instagram puede bloquear tu cuenta? Qué permite Meta, API oficial vs bots con contraseña, señales de alerta y buenas prácticas para 2026.",
+    h1: "¿Automatizar Instagram es seguro?",
+    lead: "En resumen: la automatización con la API oficial que solo responde a quien te escribió está permitida. Los bots con contraseña y los DMs masivos son lo que bloquea cuentas.",
+    answer: "Automatizar Instagram es seguro cuando la herramienta usa la API oficial de Meta, se conecta con el inicio de sesión de Meta (nunca con tu contraseña) y solo escribe a quien comentó, respondió tu historia o te envió un DM.",
+    sections: [
+      { h2: "API oficial vs bots", html: table(["", "Herramientas con API oficial", "Bots con contraseña"], [["Conexión", "Inicio de sesión de Meta", "Tu usuario y contraseña"], ["Qué hacen", "Responden comentarios, historias y DMs", "Siguen, dan like, mandan DMs en frío"], ["Riesgo", "Bajo con uso normal", "Alto: bloqueos y suspensiones"]]) },
+      { h2: "Buenas prácticas", html: li(["Escribe solo a quien lo pidió.", "Volumen natural, sin envíos masivos.", "Ofrece hablar con una persona y una forma fácil de parar.", "Respeta la ley de datos personales de tu país.", "Activa la verificación en dos pasos."]) },
+    ],
+    faq: [["¿ManyChat es seguro?", "Sí, usa la API oficial de Meta. FlowNexa también."]],
+    related: ["/es/automatizar-instagram", "/es/guias/ventana-de-24-horas-instagram", "/es/comentario-a-dm"] }),
+
+  g({ type: "guide", key: "g-window", path: "/es/guias/ventana-de-24-horas-instagram", nav: "Ventana de 24 horas de Instagram",
+    title: "Ventana de 24 horas de Instagram: reglas de mensajes (2026)",
+    description: "Qué es la ventana de 24 horas de Instagram, cómo funciona la respuesta privada de 7 días a comentarios y cómo mantener la conversación sin romper las reglas de Meta.",
+    h1: "La ventana de 24 horas de Instagram, explicada",
+    lead: "Casi todo “¿por qué no se envió mi mensaje?” viene de dos reglas de Meta: la ventana de 24 horas en DMs y la respuesta privada de 7 días en comentarios.",
+    answer: "Cuando alguien escribe a tu cuenta profesional, puedes responder con mensajes automáticos durante 24 horas desde su último mensaje. En comentarios, puedes enviar una respuesta privada dentro de 7 días. Cerrada la ventana, debes esperar a que la persona escriba de nuevo.",
+    sections: [
+      { h2: "Las reglas en una tabla", html: table(["Situación", "Qué puedes enviar"], [["Envió un DM o respondió tu historia", "Mensajes durante 24 horas desde su último mensaje"], ["Comentó tu publicación o Reel", "Una respuesta privada dentro de 7 días"], ["Respondió tu respuesta privada", "Se abre una nueva ventana de 24 horas"], ["Ventana cerrada", "Esperar a que escriba de nuevo"]]) },
+      { h2: "Cómo lo maneja FlowNexa", html: "<p>FlowNexa respeta ambas ventanas: un mensaje que quedaría fuera no se envía y el historial muestra el motivo.</p>" },
+    ],
+    faq: [["¿Puedo escribir una semana después?", "Solo si la persona vuelve a escribir, o dentro de 7 días como respuesta privada a un comentario."]],
+    related: ["/es/guias/automatizar-instagram-es-seguro", "/es/comentario-a-dm", "/es/respuestas-automaticas-instagram"] }),
+
+  g({ type: "guide", key: "g-followers", path: "/es/guias/mensaje-automatico-nuevos-seguidores", nav: "Mensaje automático a nuevos seguidores",
+    title: "¿Se puede enviar mensaje automático a nuevos seguidores?",
+    description: "¿Se puede enviar un mensaje automático a nuevos seguidores en Instagram? Por qué la API oficial no lo permite, por qué los bots arriesgan tu cuenta y qué hacer.",
+    h1: "¿Se puede enviar un mensaje automático a nuevos seguidores?",
+    lead: "Es una de las búsquedas más comunes sobre automatización, y la respuesta honesta te evita herramientas riesgosas.",
+    answer: "No con la API oficial: Meta no avisa a las aplicaciones cuando alguien te sigue, así que ninguna herramienta oficial puede enviar DMs a nuevos seguidores. Las que lo prometen usan tu contraseña o un dispositivo controlado y pueden causar bloqueos.",
+    sections: [
+      { h2: "Qué hacer en su lugar", html: li(["Fija una publicación o Reel que pida comentar una palabra para recibir un regalo.", "Crea un destacado “Empieza aquí” con “responde HOLA”.", "Pon el enlace ig.me/m/tucuenta en la bio con un flujo de bienvenida en “cualquier DM”.", "Usa comentario a DM en tus mejores publicaciones."]) },
+    ],
+    faq: [["¿Instagram tiene mensaje de bienvenida?", "Meta Business Suite envía una respuesta instantánea cuando alguien te escribe por primera vez, no cuando te sigue."]],
+    related: ["/es/guias/automatizar-instagram-es-seguro", "/es/comentario-a-dm", "/es/respuestas-automaticas-instagram"] }),
+];
+
+const guideHub = g({ type: "guide", key: "g-hub", path: "/es/guias", nav: "Guías",
+  title: "Guías para automatizar Instagram | FlowNexa",
+  description: "Guías para automatizar Instagram: comentario a DM, respuestas automáticas, palabras clave, ventana de 24 horas y seguridad. Actualizado en 2026.",
+  kicker: "Guías", h1: "Guías para automatizar Instagram",
+  lead: "Guías prácticas y honestas para automatizar conversaciones en Instagram, del equipo de FlowNexa.",
+  sections: [{ h2: "Todas las guías", html: `<div class="cards">${guides.map((p) => `<a href="${p.path}"><b>${p.nav}</b><span>${p.description.slice(0, 110)}…</span></a>`).join("")}</div>` }],
+  faq: [] });
+
+export default [home, ...features, ...compare, ...vsPages(L), ...nichePages(L), ...countryPages(L), guideHub, ...guides];
