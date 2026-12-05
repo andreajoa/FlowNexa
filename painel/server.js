@@ -145,7 +145,7 @@ async function hmacKey(env) {
   return crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", material), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 async function issueSession(env) {
-  const exp = String(Date.now() + 7 * DAY);
+  const exp = String(Date.now() + 365 * DAY);
   return exp + "." + hex(await crypto.subtle.sign("HMAC", await hmacKey(env), new TextEncoder().encode(exp)));
 }
 async function validSession(request, env) {
@@ -174,7 +174,7 @@ async function login(request, env, url) {
   }
   fails.delete(ip);
   const headers = new Headers({ location: "/dashboard", ...SECURE });
-  headers.append("set-cookie", `fx_dash=${await issueSession(env)}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=604800`);
+  headers.append("set-cookie", `fx_dash=${await issueSession(env)}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=31536000`);
   headers.append("set-cookie", "fx_ign=1; Secure; SameSite=Lax; Path=/; Max-Age=31536000");
   return new Response(null, { status: 303, headers });
 }
