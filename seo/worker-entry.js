@@ -75,8 +75,8 @@ function patchHome(html, path) {
     : `<strong>Explore</strong><a href="/en/guides">Guides</a><a href="/en/instagram-dm-automation">Instagram DM automation</a><a href="/en/manychat-alternative">ManyChat alternative</a><a href="/en/best-instagram-dm-automation-tools">Best tools compared</a><a href="/en/pricing">Pricing</a><a href="/es">Español</a>`;
   html = html.replace(/<strong>Explore<\/strong><a href="#guias">[^<]*<\/a>/, explore);
   const partners = path === "/"
-    ? `<span style="opacity:.75">Parceiros: <a href="https://app.novamail.nexaclouds.online/pt/">E-mail marketing NovaMail</a> · <a href="https://nexaclouds.online/">Hospedagem de sites NexaCloud</a></span>`
-    : `<span style="opacity:.75">Partners: <a href="https://app.novamail.nexaclouds.online/">NovaMail email marketing</a> · <a href="https://nexaclouds.online/">NexaCloud web hosting</a></span>`;
+    ? `<span style="opacity:.75">Parceiros: <a href="https://novaemail.online/pt/">E-mail marketing NovaMail</a> · <a href="https://nexaclouds.online/">Hospedagem de sites NexaCloud</a></span>`
+    : `<span style="opacity:.75">Partners: <a href="https://novaemail.online/">NovaMail email marketing</a> · <a href="https://nexaclouds.online/">NexaCloud web hosting</a></span>`;
   html = html.replace(/(<div class="footer-bottom">[\s\S]*?)(<a href="#topo">)/, (m, a, b) => a + partners + b);
   return html;
 }

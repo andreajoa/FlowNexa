@@ -46,9 +46,9 @@ footer.foot{border-top:1px solid var(--line);margin-top:60px;padding:34px 0 50px
 
 // Discreet ecosystem links (same owner): NovaMail email marketing and NexaCloud web hosting.
 const PARTNERS = {
-  en: 'Partners: <a style="display:inline" href="https://app.novamail.nexaclouds.online/">NovaMail email marketing</a> · <a style="display:inline" href="https://nexaclouds.online/">NexaCloud web hosting</a>',
-  pt: 'Parceiros: <a style="display:inline" href="https://app.novamail.nexaclouds.online/pt/">E-mail marketing NovaMail</a> · <a style="display:inline" href="https://nexaclouds.online/">Hospedagem de sites NexaCloud</a>',
-  es: 'Socios: <a style="display:inline" href="https://app.novamail.nexaclouds.online/">Email marketing NovaMail</a> · <a style="display:inline" href="https://nexaclouds.online/">Hosting web NexaCloud</a>',
+  en: 'Partners: <a style="display:inline" href="https://novaemail.online/">NovaMail email marketing</a> · <a style="display:inline" href="https://nexaclouds.online/">NexaCloud web hosting</a>',
+  pt: 'Parceiros: <a style="display:inline" href="https://novaemail.online/pt/">E-mail marketing NovaMail</a> · <a style="display:inline" href="https://nexaclouds.online/">Hospedagem de sites NexaCloud</a>',
+  es: 'Socios: <a style="display:inline" href="https://novaemail.online/">Email marketing NovaMail</a> · <a style="display:inline" href="https://nexaclouds.online/">Hosting web NexaCloud</a>',
 };
 export function absolute(path) { return ORIGIN + (path === "/" ? "/" : path); }
 
