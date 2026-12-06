@@ -44,6 +44,12 @@ footer.foot{border-top:1px solid var(--line);margin-top:60px;padding:34px 0 50px
 @media(max-width:900px){.grid{grid-template-columns:1fr}aside.side{position:static}nav.main a.hide-m{display:none}}
 @media(max-width:560px){body{font-size:16px}.lead{font-size:18px}nav.main{gap:10px}.btn{padding:9px 14px;font-size:14px}.langs{display:none}.cta{padding:24px}}`;
 
+// Discreet ecosystem links (same owner): NovaMail email marketing and NexaCloud web hosting.
+const PARTNERS = {
+  en: 'Partners: <a style="display:inline" href="https://novaemail.online/">NovaMail email marketing</a> · <a style="display:inline" href="https://nexaclouds.online/">NexaCloud web hosting</a>',
+  pt: 'Parceiros: <a style="display:inline" href="https://novaemail.online/pt/">E-mail marketing NovaMail</a> · <a style="display:inline" href="https://nexaclouds.online/">Hospedagem de sites NexaCloud</a>',
+  es: 'Socios: <a style="display:inline" href="https://novaemail.online/">Email marketing NovaMail</a> · <a style="display:inline" href="https://nexaclouds.online/">Hosting web NexaCloud</a>',
+};
 export function absolute(path) { return ORIGIN + (path === "/" ? "/" : path); }
 
 function jsonld(page, ctx) {
@@ -90,7 +96,7 @@ export function renderPage(page, ctx) {
 <div class="grid"><article>${page.answer ? `<div class="answer"><strong>${page.lang === "pt" ? "Resposta curta" : page.lang === "es" ? "Respuesta corta" : "Short answer"}</strong>${page.answer}</div>` : ""}<p class="meta">${ui.by} · ${ui.updated} <time datetime="${UPDATED}">${ctx.dateLabel}</time></p>${sections}${faq}
 <section class="cta"><h2>${ui.ctaTitle}</h2><p>${ui.ctaText}</p><a class="btn" href="${L.app}">${ui.start}</a></section></article>
 <aside class="side"><div class="box"><h3>FlowNexa Pro</h3><p>${ctx.priceLine}</p><ul>${ctx.boxItems.map((i) => `<li>${i}</li>`).join("")}</ul><a class="btn" href="${L.app}">${ui.start}</a></div>${related ? `<div class="links"><h4>${ui.related}</h4>${related}</div>` : ""}</aside></div></main>
-<footer class="foot"><div class="wrap"><div class="cols">${footCols}<div><h5>FlowNexa</h5><a href="${L.home}">${ui.home}</a><a href="/privacy">${ui.legal}</a><a href="/terms">${ui.terms}</a><a href="mailto:${BRAND.email}">${BRAND.email}</a><a href="${BRAND.instagram}" rel="noopener">Instagram @flownexa.app</a></div></div><p class="tm">${ui.footer} ${ui.tm}</p><p class="tm">© 2026 FlowNexa · flownex.online</p></div></footer></body></html>`;
+<footer class="foot"><div class="wrap"><div class="cols">${footCols}<div><h5>FlowNexa</h5><a href="${L.home}">${ui.home}</a><a href="/privacy">${ui.legal}</a><a href="/terms">${ui.terms}</a><a href="mailto:${BRAND.email}">${BRAND.email}</a><a href="${BRAND.instagram}" rel="noopener">Instagram @flownexa.app</a></div></div><p class="tm">${ui.footer} ${ui.tm}</p><p class="tm">© 2026 FlowNexa · flownex.online</p><p class="tm">${PARTNERS[page.lang]}</p></div></footer></body></html>`;
 }
 
 export function renderMarkdown(page) {
